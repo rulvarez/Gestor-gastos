@@ -45,6 +45,8 @@ static class GestorGastos
         while (opcion != 4);
     }
 
+    private static int siguienteId = 1;
+
     public static void AnadirGasto(List<Gasto> listaGastos)
     {
 
@@ -57,7 +59,9 @@ static class GestorGastos
         Console.Write("Importe: ");
         if (decimal.TryParse(Console.ReadLine(), out decimal importe) && importe > 0m)
         {
-            listaGastos.Add(new Gasto(concepto, importe, categoria));
+            listaGastos.Add(new Gasto(concepto, importe, categoria, siguienteId));
+            siguienteId++;
+
             Console.WriteLine("\nGasto añadido correctamente");
         }
         else
@@ -75,7 +79,7 @@ static class GestorGastos
 
         foreach (Gasto gasto in listaGastos)
         {
-            Console.WriteLine($"{gasto.Concepto} - {gasto.Importe:C} - {gasto.Categoria}");
+            Console.WriteLine($"{gasto}");
         }
     }
 
